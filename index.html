@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div>
+        <header>
+            <nav>
+                <a href="#recipe-list">Recipes</a>
+                <a href="#recipe-form">Add Recipe</a>
+
+            </nav>
+            <h1>Recipe Maker</h1>
+        </header>
+        <input type="Text" id="search-bar" placeholder="Search for a recipe..."> 
+        <div id="recipe-list">
+            <h2>Recipes</h2>
+        </div>
+        <form id="recipe-form">
+            <h2>Add a Recipe</h2>
+            <label for="recipe-name">Recipe Name:</label>
+            <input type="text" id="recipe-name" name="recipe-name" required>
+            <label for="recipe-ingredients">Ingredients:</label>
+            <textarea id="recipe-ingredients" name="recipe-ingredients" required></textarea>
+            <label for="recipe-cooktime">Cook Time:</label>
+            <textarea id="recipe-cooktime" name="recipe-cooktime" required></textarea>
+            <button type="submit">Add Recipe</button>
+        </form>  
+    </div>
+
+
+
+    <script src="script.js">
+    </script>
+</body>
+</html>
