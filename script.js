@@ -1,4 +1,4 @@
-const recipes = [
+const defaultRecipes = [
     {
         name: "Spaghetti Bolognese",
         ingredients: ["spaghetti", "ground beef", "tomato sauce", "onion", "garlic"],
@@ -15,6 +15,15 @@ const recipes = [
         cookTime: "20 minutes"
     }
 ];
+
+// Check localStorage first. If nothing is saved yet, fall back to defaultRecipes.
+const savedRecipes = localStorage.getItem("recipes");
+const recipes = savedRecipes ? JSON.parse(savedRecipes) : defaultRecipes;
+
+// Call this any time `recipes` changes, so the saved copy stays up to date.
+function saveRecipes() {
+    localStorage.setItem("recipes", JSON.stringify(recipes));
+}
 
 const recipeList = document.getElementById("recipe-list");
 
@@ -42,6 +51,7 @@ function displayRecipes() {
         deleteButton.addEventListener("click", function() {
             const recipeIndex = recipes.indexOf(recipe);
             recipes.splice(recipeIndex, 1);
+            saveRecipes();
             displayRecipes();
         });
 
@@ -64,8 +74,8 @@ recipeForm.addEventListener("submit", function(event) {
         cookTime: cookTime
     });
 
+    saveRecipes();
     recipeForm.reset();
-
     displayRecipes();
 });
 
